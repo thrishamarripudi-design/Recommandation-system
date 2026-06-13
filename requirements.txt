@@ -1,0 +1,31 @@
+# Top-level notebook dependencies
+# Install with: pip install -r requirements.txt
+
+# Core data
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# ML / Recommender
+scikit-learn>=1.3.0
+scikit-surprise>=1.1.3
+
+# Visualisation
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Notebook
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Backend (also in backend/requirements.txt)
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+sqlalchemy==2.0.30
+pydantic==2.7.1
+pydantic-settings==2.2.1
+pydantic[email]
+python-jose[cryptography]==3.3.0
+bcrypt==4.1.3
+python-multipart==0.0.9
+razorpay==1.4.1

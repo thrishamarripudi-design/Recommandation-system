@@ -1,0 +1,55 @@
+## ── Dockerfile.backend ────────────────────────────────────────────────────────
+## Save as: deployment/Dockerfile.backend
+
+## FROM python:3.11-slim
+## WORKDIR /app
+## COPY backend/requirements.txt .
+## RUN pip install --no-cache-dir -r requirements.txt
+## COPY backend/ ./backend/
+## COPY models/ ./models/
+## COPY processed/ ./processed/
+## WORKDIR /app/backend
+## CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+## ── Dockerfile.frontend ───────────────────────────────────────────────────────
+## Save as: deployment/Dockerfile.frontend
+
+## FROM node:20-alpine AS builder
+## WORKDIR /app
+## COPY frontend/package*.json ./
+## RUN npm ci
+## COPY frontend/ .
+## RUN npm run build
+##
+## FROM nginx:alpine
+## COPY --from=builder /app/dist /usr/share/nginx/html
+## COPY deployment/nginx.conf /etc/nginx/conf.d/default.conf
+## EXPOSE 80
+
+---
+# deployment/docker-compose.yml
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - backend/.env
+    volumes:
+      - ../models:/app/models
+      - ../processed:/app/processed
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
